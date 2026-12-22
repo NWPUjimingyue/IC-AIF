@@ -1,0 +1,136 @@
+{
+ "IC-AIF": {
+  "gamma_mode": "calibrated",
+  "premium": 1.5,
+  "zeta": 0.2,
+  "lam_int_extra": 0.06,
+  "eta": 0.0,
+  "alpha": 0.04,
+  "n_v": 1,
+  "h_cmd": 0.15,
+  "beta_tom": 4.0,
+  "c_follow": 0.8,
+  "rho_link": 0.5,
+  "psi_nb": 0.2,
+  "report": "periodic",
+  "report_period": 1
+ },
+ "IC-AIF|codes": {
+  "gamma_mode": "calibrated",
+  "premium": 1.5,
+  "zeta": 0.2,
+  "lam_int_extra": 0.06,
+  "eta": 0.0,
+  "uplink": "p1",
+  "alpha": 0.04,
+  "n_v": 1,
+  "h_cmd": 0.15,
+  "beta_tom": 4.0,
+  "c_follow": 0.8,
+  "rho_link": 0.5,
+  "psi_nb": 0.2
+ },
+ "Directive": {
+  "use_tom": false,
+  "h_cmd": 0.15,
+  "et_report": false,
+  "dc_report_period": 1
+ },
+ "Directive|codes": {
+  "use_tom": false,
+  "h_cmd": 0.15,
+  "uplink": "p1"
+ },
+ "Directive-FB": {
+  "fb_steps": 0,
+  "h_cmd": 0.05,
+  "alpha": 0.04,
+  "eta": 0.0,
+  "use_tom": 1,
+  "beta_tom": 4.0,
+  "c_follow": 0.6,
+  "rho_link": 1.0,
+  "psi_nb": 0.05,
+  "et_report": false,
+  "dc_report_period": 1
+ },
+ "Directive-FB|codes": {
+  "fb_steps": 0,
+  "h_cmd": 0.05,
+  "alpha": 0.04,
+  "eta": 0.0,
+  "uplink": "p1",
+  "use_tom": 1,
+  "beta_tom": 4.0,
+  "c_follow": 0.6,
+  "rho_link": 1.0,
+  "psi_nb": 0.05
+ },
+ "Fusion": {
+  "fuse_w": 1.5,
+  "h_cmd": 0.1,
+  "alpha": 0.16,
+  "eta": 1.0,
+  "zeta": 0.0,
+  "fuse_lam_extra": 0.06,
+  "use_tom": 1,
+  "beta_tom": 4.0,
+  "c_follow": 0.9,
+  "rho_link": 1.0,
+  "psi_nb": 0.2,
+  "report": "periodic",
+  "report_period": 1
+ },
+ "Fusion|codes": {
+  "fuse_w": 1.5,
+  "h_cmd": 0.1,
+  "alpha": 0.16,
+  "uplink": "p1",
+  "eta": 1.0,
+  "zeta": 0.0,
+  "fuse_lam_extra": 0.06,
+  "use_tom": 1,
+  "beta_tom": 4.0,
+  "c_follow": 0.9,
+  "rho_link": 1.0,
+  "psi_nb": 0.2
+ },
+ "C-POMDP": {
+  "use_tom": false,
+  "cpomdp_dist": 0.02,
+  "cpomdp_hyst": 0.025,
+  "et_report": false
+ },
+ "C-POMDP|codes": {
+  "use_tom": false,
+  "cpomdp_dist": 0.02,
+  "cpomdp_hyst": 0.025,
+  "uplink": "p1"
+ },
+ "C-POMDP-FB": {
+  "cp_fb": true,
+  "cpomdp_dist": 0.01,
+  "cpomdp_hyst": 0.05,
+  "fb_steps": 0,
+  "alpha": 0.08,
+  "use_tom": 1,
+  "beta_tom": 4.0,
+  "c_follow": 0.6,
+  "rho_link": 1.0,
+  "psi_nb": 0.05,
+  "et_report": false
+ },
+ "C-POMDP-FB|codes": {
+  "cp_fb": true,
+  "cpomdp_dist": 0.01,
+  "cpomdp_hyst": 0.05,
+  "fb_steps": 0,
+  "alpha": 0.08,
+  "uplink": "p1",
+  "use_tom": 1,
+  "beta_tom": 4.0,
+  "c_follow": 0.6,
+  "rho_link": 1.0,
+  "psi_nb": 0.05
+ }
+}

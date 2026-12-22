@@ -1,0 +1,43 @@
+\definecolor{intC}{RGB}{31,78,140}\colorlet{envC}{black!70}
+\begin{tikzpicture}[x=1.70cm,y=1.10cm,
+  font=\small,
+  hid/.style={circle,draw=black!75,fill=white,minimum size=0.88cm,inner sep=0pt,line width=0.5pt},
+  obs/.style={hid,fill=black!28},
+  pref/.style={diamond,draw=black!75,aspect=1.2,inner sep=0.5pt,minimum size=0.88cm,fill=white,line width=0.5pt},
+  pol/.style={rectangle,draw=black!75,minimum size=0.80cm,inner sep=1pt,fill=white,line width=0.5pt},
+  ar/.style={-{Stealth[length=1.8mm]},line width=0.55pt},
+  efe/.style={-{Stealth[length=1.8mm]},line width=0.55pt,densely dashed}]
+\node[hid] (th0) at (0,2.6) {$\theta_{t-1}$};
+\node[hid] (th1) at (2.2,2.6) {$\theta_t$};
+\node[obs] (d)   at (4.4,2.6) {$d_t$};
+\node[hid] (io0) at (0,0.9) {$\iota_{t-1}$};
+\node[hid] (io1) at (2.2,0.9) {$\iota_t$};
+\node[pref] (C)  at (4.4,0.9) {$C^{\mathrm I}_{\gamma}$};
+\node[pol] (pi)  at (6.5,0.9) {$\pi_k$};
+\node[pref] (K)  at (6.5,-0.75) {$\cK$};
+\node[obs] (m)   at (1.4,-0.75) {$o^{\mathrm m}_t$};
+\node[hid] (kv)  at (3.0,-0.75) {$\kappa_{u'}$};
+\node[obs] (y)   at (4.6,-0.75) {$y^{u'}_t$};
+\node[obs] (l)   at (-0.2,-0.75) {$\ell_t$};
+\draw[ar] (th0) -- node[above,font=\footnotesize]{$\bm B_\lambda$} (th1);
+\draw[ar] (th1) -- node[above,font=\footnotesize]{$\bm A$} (d);
+\draw[ar] (io0) -- node[above,font=\footnotesize]{$\bm B_{\nu}$} (io1);
+\draw[ar] (io1) -- (C);
+\draw[line width=0.55pt] (io1.south) -- (2.2,-0.05);
+\draw[ar] (2.2,-0.05) -| node[pos=0.5,above left,inner sep=1pt,font=\footnotesize]{channel} (m.north);
+\draw[ar] (2.2,-0.05) -| node[pos=0.5,above right,inner sep=1pt,font=\footnotesize]{commitment} (kv.north);
+\draw[ar] (kv) -- node[below,font=\footnotesize]{motion} (y);
+\draw[ar] (l) -- (m);
+\draw[efe] (C) -- node[above,font=\footnotesize,pos=0.6]{intent risk} (pi);
+\draw[efe] (K) -- node[right,font=\footnotesize,align=left]{route\\ cost} (pi);
+\draw[efe] (th1.north) -- (2.2,3.3) -| node[pos=0.25,above,font=\footnotesize]{success, epistemic value} (pi.north);
+\begin{scope}[on background layer]
+\filldraw[fill=white,draw=envC,line width=0.8pt,rounded corners=3pt] (-0.75,1.72) rectangle (5.1,3.18);
+\filldraw[fill=white,draw=intC,line width=0.8pt,rounded corners=3pt] (-0.75,-1.68) rectangle (5.35,1.45);
+\foreach \xa/\ya/\xb/\yb/\cc in {-0.75/1.72/5.1/3.18/envC, -0.75/-1.68/5.35/1.45/intC}{
+  \begin{scope}\clip[rounded corners=3pt] (\xa,\ya) rectangle (\xb,\yb);
+  \fill[\cc] (\xa,\yb-0.09) rectangle (\xb,\yb);\end{scope}}
+\node[anchor=south west,font=\footnotesize\bfseries,inner sep=3pt] at (-0.75,1.72) {World factor};
+\node[anchor=south west,font=\footnotesize\bfseries,inner sep=3pt] at (-0.75,-1.68) {Intent factor};
+\end{scope}
+\end{tikzpicture}

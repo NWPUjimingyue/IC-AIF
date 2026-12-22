@@ -1,0 +1,70 @@
+% ---------------- vector icons for unmanned systems (TikZ pics) ----------------
+\tikzset{
+  pics/quad/.style={code={
+    \begin{scope}[scale=0.42]
+      \foreach \a in {45,135,225,315}{\draw[line width=0.9pt,black!75] (0,0) -- (\a:0.95);}
+      \foreach \a in {45,135,225,315}{
+        \fill[black!8,opacity=0.9] (\a:0.95) ellipse (0.5 and 0.14);
+        \draw[black!55,line width=0.3pt] (\a:0.95) ellipse (0.5 and 0.14);
+        \fill[black!70] (\a:0.95) circle (0.07);}
+      \fill[#1!80!black,rounded corners=1pt] (-0.34,-0.18) rectangle (0.34,0.18);
+      \fill[white,opacity=0.5,rounded corners=0.6pt] (-0.24,0.04) rectangle (0.2,0.13);
+      \fill[black!80] (0,-0.26) circle (0.08);
+    \end{scope}}},
+  pics/usv/.style={code={%
+    \begin{scope}[scale=0.42]
+      \fill[#1!75!black] (-1.1,0.05) -- (0.85,0.05) -- (1.25,0.32) -- (-1.2,0.32) -- cycle;
+      \fill[#1!35!white] (-0.75,0.32) rectangle (0.35,0.62);
+      \fill[black!65] (-0.55,0.42) rectangle (0.15,0.52);
+      \draw[black!75,line width=0.6pt] (-0.2,0.62) -- (-0.2,1.05);
+      \draw[black!75,line width=0.5pt] (-0.38,0.92) -- (-0.02,0.92);
+      \fill[black!75] (-0.2,1.07) circle (0.05);
+      \draw[white,line width=0.6pt] (-1.45,0.02) -- (-2.0,-0.02);
+      \draw[white,line width=0.6pt] (-1.4,0.12) -- (-1.85,0.18);
+    \end{scope}}},
+  pics/cship/.style={code={% command ship with radar and SATCOM dome
+    \begin{scope}[scale=0.62]
+      \fill[black!55] (-2.2,0) -- (1.9,0) -- (2.5,0.55) -- (-2.3,0.55) -- cycle;
+      \fill[black!35] (-1.6,0.55) rectangle (0.9,1.05);
+      \fill[black!45] (-1.2,1.05) rectangle (0.4,1.45);
+      \fill[black!20] (-0.95,1.2) rectangle (-0.05,1.33);
+      \draw[black!70,line width=0.8pt] (-0.4,1.45) -- (-0.4,2.25);
+      \draw[black!70,line width=0.7pt] (-0.75,2.0) -- (-0.05,2.0);
+      \fill[black!70] (-0.62,2.27) rectangle (-0.18,2.36);
+      \fill[white] (0.75,1.05) arc (0:180:0.28);
+      \draw[black!60,line width=0.4pt] (0.75,1.05) arc (0:180:0.28);
+      \fill[black!55] (1.3,0.55) rectangle (1.65,0.8);
+      \draw[black!60,line width=0.6pt] (1.45,0.8) -- (1.75,1.05);
+    \end{scope}}},
+  pics/sat/.style={code={%
+    \begin{scope}[scale=0.5,rotate=-18]
+      \fill[black!55] (-0.32,-0.32) rectangle (0.32,0.32);
+      \fill[yellow!50!orange!40] (-0.24,-0.24) rectangle (0.24,0.24);
+      \foreach \s in {-1,1}{
+        \fill[blue!45!black] (\s*0.45,-0.24) rectangle (\s*1.75,0.24);
+        \foreach \k in {0.71,0.97,1.23,1.49}{\draw[white,line width=0.3pt] (\s*\k,-0.24) -- (\s*\k,0.24);}
+        \draw[white,line width=0.3pt] (\s*0.45,0) -- (\s*1.75,0);
+        \draw[black!60,line width=0.6pt] (\s*0.32,0) -- (\s*0.45,0);}
+      \draw[black!70,line width=0.6pt] (0,-0.32) -- (0,-0.6);
+      \fill[black!20] (-0.22,-0.6) arc (180:360:0.22 and 0.12) -- cycle;
+    \end{scope}}},
+  pics/jammer/.style={code={%
+    \begin{scope}[scale=0.5]
+      \fill[red!45!black] (-1.0,0) -- (0.8,0) -- (1.1,0.35) -- (-1.05,0.35) -- cycle;
+      \fill[red!30!black!60] (-0.5,0.35) rectangle (0.3,0.7);
+      \draw[black!80,line width=0.8pt] (-0.1,0.7) -- (-0.1,1.3);
+      \foreach \r in {0.35,0.6,0.85}{\draw[red!75!black,line width=0.7pt] ($(-0.1,1.3)+(150:\r)$) arc (150:30:\r);}
+    \end{scope}}},
+  pics/buoy/.style={code={%
+    \begin{scope}[scale=0.35]
+      \fill[#1] (-0.35,0) -- (0.35,0) -- (0.2,0.55) -- (-0.2,0.55) -- cycle;
+      \draw[black!70,line width=0.5pt] (0,0.55) -- (0,1.25);
+      \fill[#1] (0,1.25) -- (0.45,1.1) -- (0,0.95) -- cycle;
+    \end{scope}}},
+  pics/radar/.style={code={%
+    \begin{scope}[scale=0.4]
+      \fill[black!60] (-0.5,0) rectangle (0.5,0.35);
+      \draw[black!75,line width=0.8pt] (0,0.35) -- (0,0.75);
+      \fill[black!45] (-0.55,0.75) .. controls (-0.4,1.25) and (0.4,1.25) .. (0.55,0.75) -- cycle;
+    \end{scope}}}
+}
