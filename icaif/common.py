@@ -27,7 +27,7 @@ mpl.rcParams.update({
     'axes.axisbelow': True, 'axes.titlepad': 3.0, 'axes.labelpad': 2.0, 'hatch.linewidth': 0.5,
     'errorbar.capsize': 1.6})
 
-TW = 5.40                            # text width of the single-column Elsevier layout (preprint, 12 pt), in inches
+TW = 7.22                            # text width of the two-column Elsevier layout (5p), in inches
 
 
 def J(name):

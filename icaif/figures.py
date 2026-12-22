@@ -86,7 +86,7 @@ def cap(s):
 
 # uniform geometry of the 2x2 full-width figures (inches): left margin L, column gap G, right margin R (colour bars),
 # panel height h, bottom margin B, row gap V; every panel has the same plotting area and position in every figure
-G22 = dict(L=0.66, G=0.80, R=0.12, h=1.45, B=0.46, V=0.66)      # one panel size (1.91 x 1.45 in) for every data figure
+G22 = dict(L=0.66, G=0.80, R=0.12, h=1.95, B=0.46, V=0.66)      # one panel size (2.82 x 1.95 in) for every data figure
 
 
 def grid22(legend=True, rows=2, h=None, top=None):
@@ -287,22 +287,21 @@ def fig_scenario():
     """Search area and the scripted blackout under three controllers: one path per team (centroid of its vehicles)."""
     W = World(make()); e, tr = representative_episode()
     T_LOSS = 15
-    # four equal square maps and a legend column that together fill the text width: tick labels on the outer edges
-    # only, and the letter of each panel at the left end of its title line
-    Gp, Vp, Tm, Ly, Xt, Gl, Lw = 0.12, 0.27, 0.22, 0.27, 0.20, 0.10, 1.30
-    w = (TW - Ly - Gp - Gl - Lw) / 2
-    x0 = Ly; Bm = Xt; H = Bm + 2 * w + Vp + Tm
+    # four equal square maps in one row across the text width, the legend in a band below them; tick labels on the
+    # outer edges only, and each title line opens with the letter of its panel
+    Gp, Tm, Ly, Xt, Lb, Rm = 0.12, 0.24, 0.27, 0.20, 0.42, 0.05
+    w = (TW - Ly - 3 * Gp - Rm) / 4
+    x0 = Ly; Bm = Lb + Xt; H = Bm + w + Tm
     fig = plt.figure(figsize=(TW, H))
-    axs = [fig.add_axes([(x0 + c * (w + Gp)) / TW, (Bm + (1 - r) * (w + Vp)) / H, w / TW, w / H])
-           for r in range(2) for c in range(2)]
-    lett = lambda ax, s: ax.text(0.01, 1.018, s, transform=ax.transAxes, fontsize=FS_B + 0.5, ha='left', va='bottom')
+    axs = [fig.add_axes([(x0 + c * (w + Gp)) / TW, Bm / H, w / TW, w / H]) for c in range(4)]
+    lett = lambda ax, s, t: ax.set_title(f'{s} {t}', fontsize=FS_B, loc='left', pad=3)
     ax = axs[0]; draw_map(ax, W)
     for u, (x, y) in enumerate(W.cfg.unit_starts):
         ax.plot([x - 1, x, x + 1], [y, y, y], 'o', ms=2.8, color=UCOL[u])
         ax.text(x, y + 1.7, f'$u_{u + 1}$', fontsize=FS_S, ha='center', color=INK)
-    ax.set_title('Search area', fontsize=FS_B, loc='center', pad=3); lett(ax, '(a)')
+    lett(ax, '(a)', 'Search area')
     for ax, (nm, ttl, lab) in zip(axs[1:], [('IC-AIF', 'IC-AIF', '(b)'), ('Directive-FB', 'Directive-FB', '(c)'),
-                                             ('Directive', 'Directive without fallback', '(d)')]):
+                                             ('Directive', 'Directive, no fallback', '(d)')]):
         d = tr[nm]; traj = d['pos'][:, e, :].astype(int); ts = int(d['t_succ'][e])
         draw_map(ax, W, threat=int(d['threat_loc'][e]), labels=False, candidates=False)
         T_end = ts if ts > 0 else traj.shape[0]
@@ -322,10 +321,8 @@ def fig_scenario():
                 ax.plot(cx[i_back] + ox, cy[i_back] + oy, 's', ms=3.4, mfc='white', mec=UCOL[u], mew=0.9, zorder=5)
             print(f'    {ttl} u{u + 1}: link lost t={i_loss + 1}, restored t={(i_back + 1) if i_back is not None else None}')
         print(f'  {ttl}: success at t={T_end}' if ts > 0 else f'  {ttl}: no success')
-        ax.set_title(ttl, fontsize=FS_B, loc='center', pad=3); lett(ax, lab)
-        if ax in (axs[1], axs[3]):
-            ax.set_yticklabels([])
-    axs[0].set_xticklabels([]); axs[1].set_xticklabels([])
+        lett(ax, lab, ttl)
+        ax.set_yticklabels([])
     h = [Line2D([], [], color=UCOL[u], ls=ULS[u], lw=1.1, label=f'team $u_{u + 1}$') for u in range(4)]
     h += [Line2D([], [], marker='^', mfc='white', mec=INK, mew=0.9, ms=3.8, ls='none', label=f'links lost ($t={T_LOSS}$)'),
           Line2D([], [], marker='s', mfc='white', mec=INK, mew=0.9, ms=3.4, ls='none', label='link restored'),
@@ -335,8 +332,8 @@ def fig_scenario():
           Patch(fc='none', ec=BRICK, hatch='xxxx', lw=0.9, label='pop-up hazard'),
           Line2D([], [], marker='X', mfc=INK, mec=INK, ls='none', ms=5, label='initial target $S_3$'),
           Line2D([], [], marker='*', mfc=INK, mec=INK, ms=7.5, ls='none', label='relocated target $S_4$')]
-    fig.legend(handles=h, loc='center left', ncol=1, fontsize=FS_S, handlelength=1.8, labelspacing=1.55,
-               bbox_to_anchor=((x0 + 2 * w + Gp + Gl) / TW, (Bm + w + Vp / 2) / H), borderaxespad=0.0)
+    fig.legend(handles=h, loc='lower center', ncol=6, fontsize=FS_S, handlelength=1.8, columnspacing=1.2,
+               labelspacing=0.35, bbox_to_anchor=((x0 + (4 * w + 3 * Gp) / 2) / TW, 0.0), borderaxespad=0.1)
     print(f'  Fig. 3: maps {w:.2f} in, figure {TW:.2f} x {H:.2f} in')
     savefixed(fig, 'fig_scenario', center=False)
 
